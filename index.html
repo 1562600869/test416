@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P 文件传输</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>P2P 文件传输</h1>
+        <div class="mode-selector">
+            <button id="btn-sender" class="mode-btn active">发送文件</button>
+            <button id="btn-receiver" class="mode-btn">接收文件</button>
+        </div>
+
+        <div id="sender-panel" class="panel">
+            <div class="file-input-wrapper">
+                <label for="file-input" class="file-label">选择文件</label>
+                <input type="file" id="file-input" multiple>
+                <span id="file-count">未选择文件</span>
+            </div>
+            <div class="queue-list" id="file-queue"></div>
+            <button id="btn-create-room" class="primary-btn">创建房间</button>
+            <div class="room-info" id="room-info" style="display:none;">
+                <label>房间码：</label>
+                <span id="room-code"></span>
+                <button id="btn-copy-room">复制</button>
+            </div>
+        </div>
+
+        <div id="receiver-panel" class="panel" style="display:none;">
+            <div class="input-group">
+                <label for="input-room-code">输入房间码：</label>
+                <input type="text" id="input-room-code" placeholder="请输入6位房间码">
+                <button id="btn-join-room" class="primary-btn">加入房间</button>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <span id="status-text">等待操作...</span>
+        </div>
+
+        <div class="progress-container">
+            <canvas id="progress-canvas" width="600" height="120"></canvas>
+            <div class="progress-info">
+                <span id="progress-text">0%</span>
+                <span id="speed-text">0 MB/s</span>
+                <span id="eta-text">剩余 --:--</span>
+            </div>
+        </div>
+
+        <div class="download-area" id="download-area"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
